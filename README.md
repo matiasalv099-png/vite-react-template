@@ -1,90 +1,40 @@
-# React + Vite + Hono + Cloudflare Workers
+# Mat Importados · página con movimiento
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/vite-react-template)
+Página principal de Mat Importados (perfumes árabes y de diseñador, Trelew), hecha con
+React + Vite y animaciones con [Motion](https://motion.dev) y scroll suave con [Lenis](https://lenis.darkroom.engineering).
 
-This template provides a minimal setup for building a React application with TypeScript and Vite, designed to run on Cloudflare Workers. It features hot module replacement, ESLint integration, and the flexibility of Workers deployments.
+## Secciones
 
-![React + TypeScript + Vite + Cloudflare Workers](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/fc7b4b62-442b-4769-641b-ad4422d74300/public)
+1. **Héroe**: carrusel automático de perfumes destacados, con humo, notas flotando,
+   parallax con el mouse y botón de compra con precio en vivo (frasco o decant).
+2. **Marcas**: cinta infinita.
+3. **Catálogo**: filtros animados (hombre, mujer, árabes, diseñador, decants…), buscador
+   y tarjetas con inclinación 3D.
+4. **Concentración, no promesas**: porcentajes que cuentan solos.
+5. **El sello de la casa**: monograma MT en 3D con anillo giratorio y destellos.
+6. **El aire lo lleva**: humo que crece a medida que bajás.
+7. **Quien lo prueba… vuelve**: tarjeta que se agranda hasta ocupar la pantalla mientras el frasco rocía.
+8. **La estela se queda**: notas del perfume que aparecen con el scroll.
+9. **Los árabes que más piden**: carrusel 3D que se arrastra.
+10. **Frascos de cerca**: columnas infinitas inclinadas.
+11. **Comprá tranquilo**: pagos y envíos con un haz de luz animado.
 
-<!-- dash-content-start -->
+## Datos
 
-🚀 Supercharge your web development with this powerful stack:
+- Los productos salen de `src/react-app/data/products.json` (copia del catálogo de la tienda).
+- Al abrir la página se piden precios y stock en vivo a `/api/catalogo`, que el servidor
+  reenvía a la tienda actual. Si falla, se usa la copia.
+- Los botones de compra llevan a la ficha del producto en la tienda actual (carrito, checkout
+  y panel siguen allá). Los enlaces se cambian en `src/react-app/config.ts`.
+- Las fotos de producto (frascos sobre blanco) se recortan en el navegador para que
+  "floten" sobre los fondos oscuros (`src/react-app/lib/cutout.ts`).
 
-- [**React**](https://react.dev/) - A modern UI library for building interactive interfaces
-- [**Vite**](https://vite.dev/) - Lightning-fast build tooling and development server
-- [**Hono**](https://hono.dev/) - Ultralight, modern backend framework
-- [**Cloudflare Workers**](https://developers.cloudflare.com/workers/) - Edge computing platform for global deployment
-
-### ✨ Key Features
-
-- 🔥 Hot Module Replacement (HMR) for rapid development
-- 📦 TypeScript support out of the box
-- 🛠️ ESLint configuration included
-- ⚡ Zero-config deployment to Cloudflare's global network
-- 🎯 API routes with Hono's elegant routing
-- 🔄 Full-stack development setup
-- 🔎 Built-in Observability to monitor your Worker
-
-Get started in minutes with local development or deploy directly via the Cloudflare dashboard. Perfect for building modern, performant web applications at the edge.
-
-<!-- dash-content-end -->
-
-## Getting Started
-
-To start a new project with this template, run:
-
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/vite-react-template
-```
-
-A live deployment of this template is available at:
-[https://react-vite-template.templates.workers.dev](https://react-vite-template.templates.workers.dev)
-
-## Development
-
-Install dependencies:
+## Uso
 
 ```bash
 npm install
+npm run dev      # desarrollo
+npm run build    # compilar
 ```
 
-Start the development server with:
-
-```bash
-npm run dev
-```
-
-Your application will be available at [http://localhost:5173](http://localhost:5173).
-
-## Production
-
-Build your project for production:
-
-```bash
-npm run build
-```
-
-Preview your build locally:
-
-```bash
-npm run preview
-```
-
-Deploy your project to Cloudflare Workers:
-
-```bash
-npm run build && npm run deploy
-```
-
-Monitor your workers:
-
-```bash
-npx wrangler tail
-```
-
-## Additional Resources
-
-- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Vite Documentation](https://vitejs.dev/guide/)
-- [React Documentation](https://reactjs.org/)
-- [Hono Documentation](https://hono.dev/)
+Se puede publicar en Vercel (`vercel.json` ya incluido) o en Cloudflare Workers (`npm run deploy`).
