@@ -12,7 +12,8 @@ export const links = {
 	arabes: `${STORE_URL}/catalogo?linea=%C3%81rabe`,
 	disenador: `${STORE_URL}/catalogo?linea=Dise%C3%B1ador`,
 	decants: `${STORE_URL}/decants`,
-	advisor: `${STORE_URL}/encontra-tu-perfume`,
+	/** el test ahora está en esta misma página */
+	advisor: "#encontra",
 	favorites: `${STORE_URL}/favoritos`,
 	shipping: `${STORE_URL}/envios-y-pagos`,
 	instagram: `https://instagram.com/${INSTAGRAM_USER}`,
